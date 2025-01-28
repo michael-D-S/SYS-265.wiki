@@ -2,20 +2,20 @@ Michael Sargent
 SYS-265-01, 1/14/2025 
 
 -----
-# Lab01 ,Tech Journal
+#  Lab01 ,Tech Journal
 -----
 `Overview:`
 
 Our goal is to build a realistic server environment consisting of a routed network (LAN and WAN) as well as introduce Server 2019 Desktop and Core and the systems required to manage them.
 
 
-`Logins for future labs:`
+## Logins for future labs:`
 
 Admin Login: **@dm1n**
 
 pfsense admin: **refer to Canvas**
 
-`Trouble Shooting:`
+## Trouble Shooting:`
 
 Some issues I encounter within this lab were: 
 
@@ -25,7 +25,7 @@ Some issues I encounter within this lab were:
 
 - The final struggle I had with this lab the was more of a hiccup for about 20 minutes was in creating Deliverable 5. which asked to the PTR records on the DNS, I forgot to change the zone from michael.local to the 5.0.10.in-addr.arpa zone and thus was not able to get the appropriate records to show.
 
-`What to learn more about:`
+### What to learn more about:`
 
 - Look into how to pull up the PTR records: "Changing the Zone to be 5.0.10.addr-arpa will yield the appropriate records in the following command, GET-DnsServerResourceRecord -ZoneName *** -ComputerName ad01-michael -RRType PTR
 
