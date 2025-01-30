@@ -33,3 +33,6 @@ However, I understand you might be setting up pfSense in a virtualized environme
 ---
 
 If you’re specifically asking about how to set up a DHCP server **on a Linux server (like Rocky Linux)**, you'd typically use **`dhcpd`**, the ISC DHCP server, and configure it via the command line. Let me know if that’s the case, and I can walk you through setting it up on Linux instead!
+
+
+ChatGPT was used for this instruction*
