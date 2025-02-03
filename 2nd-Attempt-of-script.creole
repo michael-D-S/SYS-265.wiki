@@ -1,14 +1,20 @@
 # Get the current logged-in user
 $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 
-# Get the network configuration details
-$networkInfo = Get-NetIPConfiguration
+# Get network adapter configuration using WMI
+$networkAdapter = Get-WmiObject -Class Win32_NetworkAdapterConfiguration | Where-Object { $_.IPEnabled -eq $true }
+
+# Retrieve the relevant details
+$ipv4Address = $networkAdapter.IPAddress[0]
+$dhcpServer = $networkAdapter.DHCPServer
+$gateway = $networkAdapter.DefaultIPGateway[0]
+$dnsServers = $networkAdapter.DNSServerSearchOrder -join ', '
 
 # Output network information
 Write-Host "------ Network Information ------"
 Write-Host "User: $user"
-Write-Host "IPv4 Address: $($networkInfo.IPv4Address.IPAddress)"
-Write-Host "DHCP Server IP: $($networkInfo.DhcpServer.IPAddress)"
-Write-Host "Gateway IP: $($networkInfo.DefaultGateway.NextHop)"
-Write-Host "DNS Servers: $($networkInfo.DNSServer.IPAddress -join ', ')"
+Write-Host "IPv4 Address: $ipv4Address"
+Write-Host "DHCP Server IP: $dhcpServer"
+Write-Host "Gateway IP: $gateway"
+Write-Host "DNS Servers: $dnsServers"
 Write-Host "---------------------------------"
