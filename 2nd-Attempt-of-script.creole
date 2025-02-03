@@ -1,0 +1,34 @@
+# dhcp_check.ps1
+# This script retrieves and displays network information including:
+# - Named Domain User
+# - IPv4 Address
+# - DHCP Server's IP
+# - Gateway's IP
+# - DNS's IP
+
+# Fetch the current logged in user
+$user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+
+# Fetch the IP configuration details for the active network adapter
+$networkInfo = Get-NetIPConfiguration
+
+# Retrieve the IPv4 Address
+$ipv4Address = $networkInfo.IPv4Address.IPAddress
+
+# Retrieve the DHCP Server (check if available)
+$dhcpServer = if ($networkInfo.DhcpServer) { $networkInfo.DhcpServer.IPAddress } else { "Not Available" }
+
+# Retrieve the Gateway's IP (next hop)
+$gateway = if ($networkInfo.DefaultGateway) { $networkInfo.DefaultGateway.NextHop } else { "Not Available" }
+
+# Retrieve the DNS Server(s)
+$dnsServers = if ($networkInfo.DNSServer) { $networkInfo.DNSServer.IPAddress -join ', ' } else { "Not Available" }
+
+# Output the gathered information in a user-friendly format
+Write-Host "------ Network Information ------"
+Write-Host "Named Domain User: $user"
+Write-Host "IPv4 Address: $ipv4Address"
+Write-Host "DHCP Server IP: $dhcpServer"
+Write-Host "Gateway IP: $gateway"
+Write-Host "DNS IP(s): $dnsServers"
+Write-Host "---------------------------------"
