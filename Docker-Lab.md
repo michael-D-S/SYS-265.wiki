@@ -29,7 +29,7 @@ Some issues I encounter within this lab were:
 
 example pulled from (https://linuxconfig.org/netplan-network-configuration-tutorial-for-beginners):
 
-# Set static ip address for enp1s0 interface
+# Set interface
 network:
     version: 2
     renderer: NetworkManager
@@ -39,13 +39,13 @@ network:
                 name: enp1s0
             dhcp4: false
             addresses:
-                - 192.168.122.250/24
+                - (your IP address)
             nameservers:
                 addresses:
-                    - 192.168.122.1
+                    - (DNS Server Address)
             routes:
                 - to: default
-                  via: 192.168.122.1
+                  via: (Default gateway)
 
 . The differences in adding a sudo user as well as 
 
