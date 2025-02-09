@@ -2,7 +2,7 @@ Nick Helped
 
 ## Build Documentation
 
-- Sources used:
+## Sources used:
 https://github.com/linuxserver/docker-heimdall |
 https://docs.photoprism.app/getting-started/docker-compose/
 
@@ -17,7 +17,7 @@ Go to the source page for PhotoPrism and follow the steps there. :[PhotoPrism](h
 > 7. click on the upload button and select the desired photos from your file explorer.
 > 8. done! you now have photos hosted on your PhotoPrism site.
 
-### Heimdall Install
+### Heimdall Install:
 Navigate to the GitHub Repository for Heimdall: [Heimdall](https://github.com/linuxserver/docker-heimdall)
 > 1. scroll down to the README section and to the Linux Install section
 > 2. Within your docker machine create a new directory using the following command: sudo mkdir Heimdall
