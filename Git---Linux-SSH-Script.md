@@ -22,7 +22,7 @@ This command lists the files in your .ssh directory (if it exists). Look for fil
 Generate a New SSH Key Pair: If you don't have SSH keys or want to create a new one for this purpose, use the following command:
 
 >    bash \
-     ssh-keygen -t ed25519 -C "your_email@example.com"
+>    ssh-keygen -t ed25519 -C "your_email@example.com"
 Replace "your_email@example.com" with your actual email address associated with your GitHub account.
 
 When prompted to "Enter a file in which to save the key," you can press Enter to accept the default location (~/.ssh/id_ed25519). Important: If you already have existing keys, consider giving the new key a different name to avoid overwriting your existing keys.
