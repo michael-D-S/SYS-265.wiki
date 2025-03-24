@@ -16,3 +16,5 @@ Here is the home of Lab documentation and notes for future reference.
 - Ad01 Admin Domain user: mike.sargent-adm | password : @dm1n.10g1n
 
 - deployer: Username: deployer | Password: Dep0.10g1n
+
+- Admin Center: MICHAEL\michael.sargent-adm :admin password
